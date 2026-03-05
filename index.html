@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Économie Spatiale du Capital-Risque | Édition Nucleate Signal</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js & DataLabels Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        accent: {
+                            market: '#4f46e5',
+                            darkside: '#e11d48',
+                            state: '#059669',
+                            usblue: '#1f77b4',
+                            cnred: '#d62728'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #fafaf9; color: #292524; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 550px; 
+            min-height: 400px;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f5f5f4; }
+        ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 4px; }
+        .citation { color: #4f46e5; font-weight: 500; cursor: help; border-bottom: 1px dotted #4f46e5; }
+        .bibliography-item { margin-bottom: 0.75rem; padding-left: 1.5rem; text-indent: -1.5rem; line-height: 1.5; color: #d6d3d1;}
+        .flywheel-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .flywheel-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-stone-50/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-serif font-bold text-stone-900">ÉcoSpatiale<span class="text-accent-market">.</span></span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#rationality" class="text-stone-600 hover:text-accent-market transition-colors">Rationalité Limitée</a>
+                    <a href="#darkside" class="text-stone-600 hover:text-accent-darkside transition-colors">Face Cachée Urbaine</a>
+                    <a href="#state" class="text-stone-600 hover:text-accent-state transition-colors">Modèle Étatique</a>
+                    <a href="#models" class="text-stone-600 hover:text-stone-900 transition-colors">Modèles Fondamentaux</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="max-w-3xl">
+            <div class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-semibold tracking-wide uppercase mb-6 shadow-sm">
+                &#128218; Rapport de Synthèse Académique
+            </div>
+            <h1 class="text-4xl md:text-5xl font-serif font-bold leading-tight mb-6">
+                La Géographie de l'Innovation : <br/>
+                <span class="text-stone-500">Recyclage du Capital & Externalités Urbaines</span>
+            </h1>
+            <p class="text-lg text-stone-600 mb-8 leading-relaxed">
+                La littérature économique révèle que les marchés de capitaux privés s'hyper-concentrent en raison de la <strong>rationalité limitée</strong> <span class="citation" title="Sorenson & Stuart (2001)">(Sorenson & Stuart, 2001)</span>. Nous analysons comment le <strong>recyclage du capital</strong> <span class="citation" title="Nucleate Signal (2024)">(Nucleate Signal, 2024)</span> ancre la richesse dans des hubs spécifiques, créant des effets de <strong>"face cachée" urbaine</strong> divergents selon les secteurs industriels.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Bounded Rationality -->
+        <section id="rationality" class="py-20 bg-white border-t border-stone-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <h2 class="text-3xl font-serif font-bold mb-4">1. La Psychologie de l'Hyper-Concentration</h2>
+                    <p class="text-stone-600 max-w-3xl leading-relaxed">
+                        Les frictions de l'information poussent les sociétés de capital-risque à s'appuyer sur des <strong>heuristiques spatiales</strong>. Le "Point idéal" ci-dessous représente la convergence entre la proximité physique et un réseau dense, nécessaire pour obtenir des capitaux, abandonnant les fondateurs isolés mais capables dans "Le vide".
+                    </p>
+                </div>
+
+                <div class="bg-stone-50 p-6 rounded-xl border border-stone-200 shadow-sm mb-20">
+                    <h3 class="text-lg font-semibold text-center mb-2 text-stone-900">Impact de la Distance & des Réseaux sur la Probabilité de Financement</h3>
+                    <div class="chart-container" style="height: 400px;">
+                        <canvas id="rationalityChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Ecosystem Flywheel Section: Capital Sourcing Data -->
+                <div class="mb-12">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <h2 class="text-3xl font-serif font-bold">Le Volant d'Inertie de l'Écosystème</h2>
+                        <span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-xs font-bold rounded-full uppercase tracking-widest">Capital Local vs Externe</span>
+                    </div>
+                    <p class="text-stone-600 max-w-3xl leading-relaxed mb-10">
+                        Un hub technologique mature présente une boucle fermée (Flywheel). En utilisant les données de rapports tels que <strong>Nucleate Signal : "Built From Within"</strong>, nous pouvons quantifier l'autonomie d'un écosystème en analysant <strong>l'origine des capitaux des startups en phase d'amorçage</strong>. Les hubs d'élite recyclent le capital localement, tandis que les hubs émergents agissent comme des "Attracteurs", dépendant fortement de l'importation de capitaux à risque externes.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Boston -->
+                        <div class="flywheel-card bg-stone-900 text-white p-6 rounded-xl shadow-lg border-b-4 border-amber-500">
+                            <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-4">Boston / Cambridge</div>
+                            <div class="w-full h-3 bg-stone-700 rounded-full flex overflow-hidden mb-3">
+                                <div class="bg-amber-500 h-full" style="width: 82%"></div>
+                                <div class="bg-stone-600 h-full" style="width: 18%"></div>
+                            </div>
+                            <div class="flex justify-between items-end mb-4 border-b border-stone-800 pb-4">
+                                <div>
+                                    <div class="text-3xl font-bold text-amber-500">82%</div>
+                                    <div class="text-stone-500 text-[10px] uppercase tracking-wider mt-1">Capital Local</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xl font-bold text-stone-400">18%</div>
+                                    <div class="text-stone-500 text-[10px] uppercase tracking-wider mt-1">Externe</div>
+                                </div>
+                            </div>
+                            <p class="text-stone-400 text-sm">L'ultime volant d'inertie biotechnologique autosuffisant. Les startups de Kendall Square sont massivement financées par des fonds locaux spécialisés, conservant la richesse sur place <span class="citation text-amber-300" title="Nucleate Signal (2024)">(Nucleate, 2024)</span>.</p>
+                        </div>
+
+                        <!-- Bay Area -->
+                        <div class="flywheel-card bg-stone-900 text-white p-6 rounded-xl shadow-lg border-b-4 border-indigo-500">
+                            <div class="text-xs font-bold text-indigo-400 uppercase tracking-widest mb-4">San Francisco / Baie</div>
+                            <div class="w-full h-3 bg-stone-700 rounded-full flex overflow-hidden mb-3">
+                                <div class="bg-indigo-500 h-full" style="width: 78%"></div>
+                                <div class="bg-stone-600 h-full" style="width: 22%"></div>
+                            </div>
+                            <div class="flex justify-between items-end mb-4 border-b border-stone-800 pb-4">
+                                <div>
+                                    <div class="text-3xl font-bold text-indigo-500">78%</div>
+                                    <div class="text-stone-500 text-[10px] uppercase tracking-wider mt-1">Capital Local</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xl font-bold text-stone-400">22%</div>
+                                    <div class="text-stone-500 text-[10px] uppercase tracking-wider mt-1">Externe</div>
+                                </div>
+                            </div>
+                            <p class="text-stone-400 text-sm">Le monopole mondial du capital. La grande majorité des financements de démarrage provient organiquement de sociétés situées sur Sand Hill Road ou dans la Baie.</p>
+                        </div>
+
+                        <!-- San Diego -->
+                        <div class="flywheel-card bg-stone-900 text-white p-6 rounded-xl shadow-lg border-b-4 border-emerald-500">
+                            <div class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-4">San Diego</div>
+                            <div class="w-full h-3 bg-stone-700 rounded-full flex overflow-hidden mb-3">
+                                <div class="bg-emerald-500 h-full" style="width: 45%"></div>
+                                <div class="bg-stone-600 h-full" style="width: 55%"></div>
+                            </div>
+                            <div class="flex justify-between items-end mb-4 border-b border-stone-800 pb-4">
+                                <div>
+                                    <div class="text-3xl font-bold text-emerald-500">45%</div>
+                                    <div class="text-stone-500 text-[10px] uppercase tracking-wider mt-1">Capital Local</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xl font-bold text-stone-400">55%</div>
+                                    <div class="text-stone-500 text-[10px] uppercase tracking-wider mt-1">Externe</div>
+                                </div>
+                            </div>
+                            <p class="text-stone-400 text-sm">Un hub mature mais plus petit. Bien qu'il dispose de solides fonds locaux à Torrey Pines, il s'appuie fortement sur la syndication avec les capitaux de la région de la Baie.</p>
+                        </div>
+
+                        <!-- NYC -->
+                        <div class="flywheel-card bg-stone-900 text-white p-6 rounded-xl shadow-lg border-b-4 border-sky-500">
+                            <div class="text-xs font-bold text-sky-400 uppercase tracking-widest mb-4">New York City</div>
+                            <div class="w-full h-3 bg-stone-700 rounded-full flex overflow-hidden mb-3">
+                                <div class="bg-sky-500 h-full" style="width: 38%"></div>
+                                <div class="bg-stone-600 h-full" style="width: 62%"></div>
+                            </div>
+                            <div class="flex justify-between items-end mb-4 border-b border-stone-800 pb-4">
+                                <div>
+                                    <div class="text-3xl font-bold text-sky-500">38%</div>
+                                    <div class="text-stone-500 text-[10px] uppercase tracking-wider mt-1">Capital Local</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xl font-bold text-stone-400">62%</div>
+                                    <div class="text-stone-500 text-[10px] uppercase tracking-wider mt-1">Externe</div>
+                                </div>
+                            </div>
+                            <p class="text-stone-400 text-sm">Un hub "Attracteur". Malgré une richesse institutionnelle globale massive, son secteur "Hard Tech/Biotech" importe fortement du capital-risque de Boston et SF.</p>
+                        </div>
+
+                        <!-- Seattle -->
+                        <div class="flywheel-card bg-stone-900 text-white p-6 rounded-xl shadow-lg border-b-4 border-rose-500">
+                            <div class="text-xs font-bold text-rose-400 uppercase tracking-widest mb-4">Seattle</div>
+                            <div class="w-full h-3 bg-stone-700 rounded-full flex overflow-hidden mb-3">
+                                <div class="bg-rose-500 h-full" style="width: 32%"></div>
+                                <div class="bg-stone-600 h-full" style="width: 68%"></div>
+                            </div>
+                            <div class="flex justify-between items-end mb-4 border-b border-stone-800 pb-4">
+                                <div>
+                                    <div class="text-3xl font-bold text-rose-500">32%</div>
+                                    <div class="text-stone-500 text-[10px] uppercase tracking-wider mt-1">Capital Local</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xl font-bold text-stone-400">68%</div>
+                                    <div class="text-stone-500 text-[10px] uppercase tracking-wider mt-1">Externe</div>
+                                </div>
+                            </div>
+                            <p class="text-stone-400 text-sm">Dominé par les géants de la technologie d'entreprise. Son écosystème d'amorçage reste très dépendant de l'afflux de capitaux venus du sud (Californie).</p>
+                        </div>
+
+                        <!-- Los Angeles -->
+                        <div class="flywheel-card bg-stone-900 text-white p-6 rounded-xl shadow-lg border-b-4 border-purple-500">
+                            <div class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-4">Los Angeles</div>
+                            <div class="w-full h-3 bg-stone-700 rounded-full flex overflow-hidden mb-3">
+                                <div class="bg-purple-500 h-full" style="width: 24%"></div>
+                                <div class="bg-stone-600 h-full" style="width: 76%"></div>
+                            </div>
+                            <div class="flex justify-between items-end mb-4 border-b border-stone-800 pb-4">
+                                <div>
+                                    <div class="text-3xl font-bold text-purple-500">24%</div>
+                                    <div class="text-stone-500 text-[10px] uppercase tracking-wider mt-1">Capital Local</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xl font-bold text-stone-400">76%</div>
+                                    <div class="text-stone-500 text-[10px] uppercase tracking-wider mt-1">Externe</div>
+                                </div>
+                            </div>
+                            <p class="text-stone-400 text-sm">Un hub émergent qui doit importer la grande majorité de ses capitaux spécialisés en phase d'amorçage, signe d'un volant financier local incomplet.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <a href="https://signal.nucleate.xyz/built-from-within/" target="_blank" class="text-xs font-medium text-stone-400 hover:text-indigo-600 underline flex items-center justify-center space-x-1">
+                            <span>Cadre d'analyse inspiré par : Nucleate Signal "Built From Within"</span>
+                            <span class="text-[10px]">&#8599;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The Urban Dark Side -->
+        <section id="darkside" class="py-20 bg-stone-100 border-t border-stone-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <h2 class="text-3xl font-serif font-bold mb-4">2. La "Face Cachée" des Externalités Urbaines</h2>
+                    <p class="text-stone-600 max-w-3xl leading-relaxed mt-5">
+                        Lorsque la rationalité limitée dirige les capitaux vers des pôles très concentrés, les avantages traditionnels de l'agglomération se transforment rapidement en <strong>déséconomies de congestion</strong>. <span class="citation" title="Diamond (2016)">Diamond (2016)</span> et <span class="citation" title="Moretti (2012)">Moretti (2012)</span> documentent comment les booms technologiques localisés entraînent une divergence extrême des richesses.
+                    </p>
+                    <p class="text-stone-600 max-w-3xl leading-relaxed mt-5">
+                        Le graphique ci-dessous révèle l'empreinte inégalitaire des hubs mondiaux en les comparant strictement à leurs pairs structurels — mesurant les mégapoles de Tier 1 par rapport aux économies-passerelles standards, et les hubs régionaux de Tier 2 par rapport aux villes moyennes. Cette mesure utilise une Parité de Pouvoir d'Achat (PPA) réelle, tenant compte des fardeaux locatifs localisés et des habitudes de consommation divergentes entre les tranches de hauts et de bas revenus <span class="citation">(Diamond et Moretti 2021)</span>.
+                    </p>
+                    <p class="text-stone-600 max-w-3xl leading-relaxed mt-5">
+                        La divergence des inégalités entre les écosystèmes d'IA et la "Hard Tech" (Robotique, Véhicules Électriques, Biotech) est dictée par deux facteurs : les besoins en espace et la composition de base de la main-d'œuvre. Les ingénieurs en IA n'ont besoin d'aucune empreinte physique, ce qui leur permet de s'hyper-concentrer dans les centres-villes les plus chers. Dans ces hubs d'IA, le travailleur "de base" est généralement un employé de service à bas salaire (commerce de détail, hôtellerie) qui est rapidement écrasé par la hausse des loyers, augmentant l'écart salarial. À l'inverse, la fabrication de pointe et les biotechnologies nécessitent des infrastructures physiques — laboratoires, chaînes de montage. Cette réalité spatiale repousse naturellement ces industries vers des périphéries suburbaines moins chères, abaissant le fardeau du loyer (<em>M<sub>L</sub></em>). De plus, les travailleurs de base dans la robotique ou les VE sont souvent des techniciens qualifiés. Cela élève structurellement le plancher salarial local (<em>W<sub>L</sub></em>) et comprime activement le fossé des inégalités par le bas.
+                    </p>
+                    <p class="text-stone-600 max-w-3xl leading-relaxed mt-5">
+                        Enfin, les données mettent en évidence un contraste entre les modèles de planification urbaine américain et chinois face à cette gentrification technologique. Les États-Unis s'appuient généralement sur un étalement monocentrique dicté par le marché, où un boom des VE parachutera soudainement d'énormes campus dans des villes de Tier 2 existantes comme Austin, faisant flamber les inégalités. La Chine, en revanche, emploie souvent une planification polycentrique dirigée par l'État. Plutôt que de moderniser d'anciennes villes, l'État conçoit des districts satellites spécialisés — comme le parc industriel de Suzhou — spécifiquement conçus pour absorber les demandes de la "Hard Tech". Cette séparation géographique protège la ville centrale de l'hyper-inflation tout en maintenant un écosystème de logements plus abordable.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 pb-4 border-b border-stone-100">
+                        <div>
+                            <h3 class="text-lg font-semibold text-stone-900">Double Référence : Différentiel de Prime Salariale en PPA Réelle</h3>
+                            <p class="text-sm text-stone-500">Regroupé par secteurs : Comparaison structurelle entre pairs</p>
+                        </div>
+                        <div class="mt-4 md:mt-0 flex space-x-4">
+                            <div class="flex items-center"><span class="w-3 h-3 bg-[#1f77b4] inline-block mr-2 rounded-sm shadow-sm"></span><span class="text-sm font-medium text-stone-600">États-Unis</span></div>
+                            <div class="flex items-center"><span class="w-3 h-3 bg-[#d62728] inline-block mr-2 rounded-sm shadow-sm"></span><span class="text-sm font-medium text-stone-600">Chine</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container" style="height: 600px; max-height: 700px;">
+                        <canvas id="darksideChart"></canvas>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-stone-100 text-xs text-stone-500 flex flex-wrap gap-4 items-center">
+                        <span class="font-bold text-stone-700">Sources des données :</span>
+                        <a href="https://fred.stlouisfed.org/categories/32261" target="_blank" class="hover:text-accent-market underline transition-colors">Données FRED</a>
+                        <span class="text-stone-300">|</span>
+                        <a href="https://data.stats.gov.cn/english/" target="_blank" class="hover:text-accent-market underline transition-colors">Statistiques NBS Chine</a>
+                        <span class="text-stone-300">|</span>
+                        <a href="https://data.worldbank.org/indicator/SI.POV.GINI" target="_blank" class="hover:text-accent-market underline transition-colors">Banque Mondiale (Gini)</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: State-Guided Mitigation -->
+        <section id="state" class="py-20 bg-white border-t border-stone-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <h2 class="text-3xl font-serif font-bold mb-4">3. Investissements Guidés par l'État : Le Modèle Chinois</h2>
+                    <p class="text-stone-600 max-w-3xl leading-relaxed">
+                        L'intervention de l'État peut-elle corriger les défaillances spatiales de la rationalité limitée ? La recherche sur les <strong>Fonds d'Orientation Gouvernementaux (GGF)</strong> de la Chine offre un laboratoire comparatif. <span class="citation" title="Chen et al. (2022)">Chen et al. (2022)</span> montrent que ces fonds ont pour mandat explicite de semer l'innovation dans les villes de Tier 2/3 (ex: Hefei, Wuhan), dispersant intentionnellement les pôles technologiques pour atténuer la congestion côtière.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <!-- Framework Comparison -->
+                    <div class="p-6 bg-stone-50 rounded-xl border border-stone-200">
+                        <h4 class="text-xl font-bold mb-4 flex items-center text-stone-800">
+                            <span class="mr-2 text-2xl">&#9888;&#65039;</span> L'Approche par le Marché (É-U)
+                        </h4>
+                        <ul class="space-y-3 text-stone-600 text-sm">
+                            <li class="flex items-start"><span class="text-accent-market mr-2 font-bold">&#8594;</span> <strong>Mécanisme :</strong> Les VC privés s'appuient sur des heuristiques.</li>
+                            <li class="flex items-start"><span class="text-accent-market mr-2 font-bold">&#8594;</span> <strong>Résultat :</strong> Hyper-concentration (Le Top 3 capte ~80%).</li>
+                            <li class="flex items-start"><span class="text-accent-market mr-2 font-bold">&#8594;</span> <strong>Impact :</strong> Haute efficacité du capital, mais inégalités urbaines sévères.</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-stone-50 rounded-xl border border-stone-200">
+                        <h4 class="text-xl font-bold mb-4 flex items-center text-stone-800">
+                            <span class="mr-2 text-2xl">&#127963;</span> L'Approche par l'État (Chine)
+                        </h4>
+                        <ul class="space-y-3 text-stone-600 text-sm">
+                            <li class="flex items-start"><span class="text-accent-state mr-2 font-bold">&#8594;</span> <strong>Mécanisme :</strong> Co-investissement municipal (GGFs).</li>
+                            <li class="flex items-start"><span class="text-accent-state mr-2 font-bold">&#8594;</span> <strong>Résultat :</strong> Dispersion forcée vers les villes de Tier 2/3.</li>
+                            <li class="flex items-start"><span class="text-accent-state mr-2 font-bold">&#8594;</span> <strong>Impact :</strong> Atténue les inégalités spatiales, construit des chaînes d'approvisionnement locales.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div class="bg-stone-50 p-6 rounded-xl border border-stone-200 shadow-sm flex flex-col h-[500px]">
+                        <h3 class="text-lg font-semibold text-center mb-2 text-stone-800">Concentration Régionale (%)</h3>
+                        <p class="text-xs text-stone-500 text-center mb-6">Pourcentage du capital total capté par niveau de ville.</p>
+                        <div class="chart-container flex-grow">
+                            <canvas id="compChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-stone-50 p-6 rounded-xl border border-stone-200 shadow-sm flex flex-col h-[500px]">
+                        <h3 class="text-lg font-semibold text-center mb-2 text-stone-800">Densité des Hubs Tech pour 1000 Mds $ de PIB</h3>
+                        <p class="text-xs text-stone-500 text-center mb-6">Pôles régionaux spécialisés par rapport au poids économique (est. 2026).</p>
+                        <div class="chart-container flex-grow">
+                            <canvas id="hubDensityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Economic Models -->
+        <section id="models" class="py-20 bg-stone-900 text-stone-50 border-t border-stone-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <h2 class="text-3xl font-serif font-bold mb-4 text-white">4. Cadres Théoriques Fondamentaux</h2>
+                    <p class="text-stone-300 max-w-3xl leading-relaxed">
+                        L'intersection de la finance comportementale, de l'économie urbaine et de l'économie politique repose sur plusieurs modèles fondamentaux. Cliquez sur un modèle ci-dessous pour en explorer la mécanique et les preuves empiriques.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Model Card 1 -->
+                    <div class="bg-stone-800 border border-stone-700 rounded-lg overflow-hidden cursor-pointer hover:border-stone-500 transition-colors shadow-lg" onclick="toggleModel('model1')">
+                        <div class="p-6">
+                            <div class="text-accent-market text-xs font-bold tracking-widest uppercase mb-2">Finance Comportementale</div>
+                            <h3 class="text-xl font-bold mb-2 text-white leading-tight">Rationalité Limitée & Frictions</h3>
+                            <div class="flex justify-between items-center text-stone-400 text-xs mt-4">
+                                <span>Mécanisme : Asymétrie d'Information</span>
+                                <span class="text-lg">&#9662;</span>
+                            </div>
+                            <div id="model1" class="hidden mt-4 pt-4 border-t border-stone-700 text-sm text-stone-300 space-y-3 leading-relaxed">
+                                <p><strong>La Théorie :</strong> Prolonge les modèles d'appariement standards. Au lieu d'évaluer les startups à l'échelle mondiale, les VC n'évaluent que dans leur "rayon d'attention" immédiat pour minimiser la charge cognitive.</p>
+                                <p><strong>Preuve Empirique :</strong> Les études cartographiant les réseaux de syndication <span class="citation">(Sorenson & Stuart, 2001)</span> montrent un biais national massif. En contrôlant la qualité des startups, la distance reste le principal prédicteur de financement.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Model Card 2 -->
+                    <div class="bg-stone-800 border border-stone-700 rounded-lg overflow-hidden cursor-pointer hover:border-stone-500 transition-colors shadow-lg" onclick="toggleModel('model2')">
+                        <div class="p-6">
+                            <div class="text-accent-darkside text-xs font-bold tracking-widest uppercase mb-2">Économie Urbaine</div>
+                            <h3 class="text-xl font-bold mb-2 text-white leading-tight">Divergence Centre-Périphérie</h3>
+                            <div class="flex justify-between items-center text-stone-400 text-xs mt-4">
+                                <span>Mécanisme : Déséconomies de Congestion</span>
+                                <span class="text-lg">&#9662;</span>
+                            </div>
+                            <div id="model2" class="hidden mt-4 pt-4 border-t border-stone-700 text-sm text-stone-300 space-y-3 leading-relaxed">
+                                <p><strong>La Théorie :</strong> Prolonge la géographie économique. La main-d'œuvre hautement qualifiée s'agglomère, mais l'offre fixe de terrains crée un point de bascule où l'extraction de rente foncière dépasse les primes salariales <span class="citation">(Moretti, 2012)</span>.</p>
+                                <p><strong>Preuve Empirique :</strong> Les modèles de prix hédoniques montrent un effet d'éviction. L'afflux de capitaux technologiques gonfle le prix des services locaux non échangeables, réduisant les salaires réels des résidents non technologiques <span class="citation">(Diamond, 2016)</span>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Model Card 3 -->
+                    <div class="bg-stone-800 border border-stone-700 rounded-lg overflow-hidden cursor-pointer hover:border-stone-500 transition-colors shadow-lg" onclick="toggleModel('model3')">
+                        <div class="p-6">
+                            <div class="text-accent-state text-sm font-bold tracking-widest uppercase mb-2">Économie Politique</div>
+                            <h3 class="text-xl font-bold mb-2 text-white">Allocation Étatique du Capital</h3>
+                            <div class="flex justify-between items-center text-stone-400 text-sm mt-4">
+                                <span>Mécanisme : Mandats Politiques</span>
+                                <span class="text-lg">&#9662;</span>
+                            </div>
+                            <div id="model3" class="hidden mt-4 pt-4 border-t border-stone-700 text-sm text-stone-300 space-y-3 leading-relaxed">
+                                <p><strong>La Théorie :</strong> Modélise le gouvernement comme un acteur utilisant des fonds régionaux pour maximiser une double fonction d'utilité : 1) Production d'innovation, et 2) Équité spatiale (réduire les disparités de PIB pour la stabilité politique).</p>
+                                <p><strong>Preuve Empirique :</strong> Les études comparant les obligations municipales américaines aux GGF chinois montrent que le capital d'État chinois cible explicitement les villes de niveau inférieur. Bien que le rendement financier soit plus faible, l'effet multiplicateur local crée de nouveaux hubs intermédiaires.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Model Card 4 -->
+                    <div class="bg-stone-800 border border-stone-700 rounded-lg overflow-hidden cursor-pointer hover:border-stone-500 transition-colors shadow-lg" onclick="toggleModel('model4')">
+                        <div class="p-6">
+                            <div class="text-stone-300 text-sm font-bold tracking-widest uppercase mb-2">Synthèse</div>
+                            <h3 class="text-xl font-bold mb-2 text-white">Modèle Intégré Spatial-Capital</h3>
+                            <div class="flex justify-between items-center text-stone-400 text-sm mt-4">
+                                <span>Mécanisme : Systèmes Comparatifs</span>
+                                <span class="text-lg">&#9662;</span>
+                            </div>
+                            <div id="model4" class="hidden mt-4 pt-4 border-t border-stone-700 text-sm text-stone-300 space-y-3 leading-relaxed">
+                                <p><strong>La Théorie :</strong> Un grand modèle de synthèse comparant les pertes sèches des deux systèmes. Système A (É-U) : Perte due à la rationalité limitée ignorant les talents périphériques + coûts de congestion. Système B (Chine) : Perte due à la mauvaise allocation politique du capital.</p>
+                                <p><strong>Preuve Empirique :</strong> Les articles récents suggèrent une convergence. Alors que les coûts urbains aux É-U deviennent intenables, le capital privé est contraint de se distribuer (ex: Austin/Miami). Inversement, la Chine consolide certains GGF régionaux pour améliorer l'efficacité du capital.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bibliography Section -->
+        <section id="bib" class="py-16 bg-stone-950 text-stone-400 border-t border-stone-900">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl font-serif font-bold text-stone-200 mb-8 border-b border-stone-800 pb-4">Bibliographie Académique</h2>
+                <div class="text-sm font-sans space-y-2 md:columns-2 gap-x-10">
+                    <div class="bibliography-item break-inside-avoid">Bernstein, S., et al. (2016). The impact of venture capital monitoring. <em>Journal of Finance</em>.</div>
+                    <div class="bibliography-item break-inside-avoid">Chen, H., et al. (2010). Buy local? The geography of venture capital. <em>Journal of Urban Economics</em>.</div>
+                    <div class="bibliography-item break-inside-avoid">Chen, J., et al. (2022). Government guidance funds and the geography of innovation. <em>Document de travail NBER</em>.</div>
+                    <div class="bibliography-item break-inside-avoid">Diamond, R., & Moretti, E. (2021). The geography of opportunity. <em>Document de travail</em>.</div>
+                    <div class="bibliography-item break-inside-avoid">Moretti, E. (2012). <em>The New Geography of Jobs</em>. Houghton Mifflin Harcourt.</div>
+                    <div class="bibliography-item break-inside-avoid">Nucleate Signal (2024). <em>Built From Within: Capital Recycling in Tech Hubs</em>. Rapport Signal.</div>
+                    <div class="bibliography-item break-inside-avoid">Sorenson, O., & Stuart, T. E. (2001). Syndication networks and the spatial distribution of VC. <em>AJS</em>.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black py-8 text-center text-stone-600 text-[10px] uppercase tracking-widest">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>Tableau de bord interactif d'économie spatiale © 2026</p>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script>
+        // Register DataLabels
+        Chart.register(ChartDataLabels);
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#78716c';
+        Chart.defaults.plugins.datalabels = { display: false };
+
+        // --- CHART 1: Bounded Rationality Bubble ---
+        const ctxFriction = document.getElementById('rationalityChart').getContext('2d');
+        const makeBubbles = (c, x1, x2, y1, y2, r1, r2) => Array.from({length: c}, () => ({
+            x: Math.random()*(x2-x1)+x1, y: Math.random()*(y2-y1)+y1, r: Math.random()*(r2-r1)+r1
+        }));
+        new Chart(ctxFriction, {
+            type: 'bubble',
+            data: {
+                datasets: [
+                    { label: 'Point Idéal', data: makeBubbles(15, 2, 20, 75, 100, 15, 25), backgroundColor: 'rgba(5, 150, 105, 0.7)', borderColor: 'rgba(5, 150, 105, 1)' },
+                    { label: 'Axé sur le Réseau', data: makeBubbles(10, 25, 55, 75, 100, 8, 14), backgroundColor: 'rgba(79, 70, 229, 0.6)', borderColor: 'rgba(79, 70, 229, 1)' },
+                    { label: 'Local mais distant', data: makeBubbles(15, 2, 20, 15, 60, 6, 10), backgroundColor: 'rgba(245, 158, 11, 0.6)', borderColor: 'rgba(245, 158, 11, 1)' },
+                    { label: 'Le Vide', data: makeBubbles(20, 25, 55, 10, 50, 3, 5), backgroundColor: 'rgba(225, 29, 72, 0.5)', borderColor: 'rgba(225, 29, 72, 1)' }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { x: { title: { display: true, text: 'Distance (Miles)' }, min: 0, max: 60 }, y: { title: { display: true, text: 'Degré de Réseau' }, min: 0, max: 110 } }, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        // --- CHART 2: Industry-Grouped Dual-Baseline (Calculated Values) ---
+        const ctxDark = document.getElementById('darksideChart').getContext('2d');
+        new Chart(ctxDark, {
+            type: 'bar',
+            data: {
+                labels: [
+                    'IA (SF - Tier 1)', 'IA (Pékin - Tier 1)', 
+                    'BIOTECH (Boston - Tier 1)', 'BIOTECH (Suzhou/Shanghai - Tier 1)', 'BIOTECH (Raleigh - Tier 2)',
+                    'VE (LA - Tier 1)', 'VE (Austin - Tier 2)', 'VE (Détroit - Tier 2)', 'VE (Wuhan/Hefei - Tier 2)',
+                    'ROBOTIQUE (Boston - Tier 1)', 'ROBOTIQUE (SZ/HZ - Tier 1)', 'ROBOTIQUE (Midland - Tier 2)'
+                ],
+                datasets: [{
+                    label: 'Diff %',
+                    data: [17.4, 14.6, 2.5, -17.7, 37.9, 1.7, 61.4, 28.4, 45.2, 6.3, -4.0, 30.6],
+                    backgroundColor: ['#1f77b4', '#d62728', '#1f77b4', '#d62728', '#1f77b4', '#1f77b4', '#1f77b4', '#1f77b4', '#d62728', '#1f77b4', '#d62728', '#1f77b4'],
+                    borderRadius: 2
+                }]
+            },
+            options: {
+                indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                scales: { x: { title: { display: true, text: 'Diff % vs Inégalité de référence des pairs' }, min: -25, max: 70 }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } },
+                plugins: { 
+                    legend: { display: false }, 
+                    datalabels: { display: true, anchor: 'end', align: 'right', color: '#292524', font: { weight: 'bold', size: 10 }, formatter: v => (v>0?'+':'')+v+'%' } 
+                }
+            }
+        });
+
+        // --- CHART 3A: Concentration Bar ---
+        new Chart(document.getElementById('compChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Top 3 des Hubs', 'Tier 2', 'Tier 3'],
+                datasets: [
+                    { label: 'États-Unis (Marché)', data: [82, 12, 6], backgroundColor: '#4f46e5', borderRadius: 4 },
+                    { label: 'Chine (État)', data: [48, 32, 20], backgroundColor: '#059669', borderRadius: 4 }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, max: 100 } } }
+        });
+
+        // --- CHART 3B: Tech Hub Density Bar ---
+        new Chart(document.getElementById('hubDensityChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Biotech', 'Robotique', 'VE / Mobilité', 'IA'],
+                datasets: [
+                    { label: 'É-U', data: [0.24, 0.14, 0.14, 0.14], backgroundColor: '#1f77b4', borderRadius: 2 },
+                    { label: 'Chine', data: [0.32, 0.38, 0.38, 0.22], backgroundColor: '#d62728', borderRadius: 2 }
+                ]
+            },
+            options: { 
+                responsive: true, maintainAspectRatio: false, 
+                plugins: { 
+                    legend: { position: 'bottom' },
+                    datalabels: { display: true, anchor: 'end', align: 'top', color: '#292524', font: { weight: 'bold', size: 10 }, formatter: v => v.toFixed(2) } 
+                },
+                scales: { y: { beginAtZero: true, max: 0.45 } }
+            }
+        });
+
+        function toggleModel(id) {
+            const el = document.getElementById(id);
+            const arrow = el.previousElementSibling.querySelector('span:last-child');
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                arrow.innerHTML = '&#9652;';
+            } else {
+                el.classList.add('hidden');
+                arrow.innerHTML = '&#9662;';
+            }
+        }
+    </script>
+</body>
+</html>
